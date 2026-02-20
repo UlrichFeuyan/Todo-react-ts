@@ -30,7 +30,7 @@ function App() {
     setTodos(newTodos)
     setInput("")
     setPriority("Moyenne")
-    console.log(todos)
+    console.log(newTodos)
   }
 
   return (
