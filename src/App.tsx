@@ -38,7 +38,7 @@ function App() {
       <div className="w-2/3 flex flex-col gap-4 my-15 bg-base-300 p-5 rounded-2xl">
         <h1 className="text-3xl font-bold text-center">Todo List</h1>
         <div className="flex gap-4">
-          <input 
+          <input
             type="text"
             className="input w-full"
             placeholder="Ajoutez une tâche ..."
