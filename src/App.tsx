@@ -51,6 +51,11 @@ function App() {
     filteredTodos = todos.filter((todo) => todo.priority === filter)
   }
 
+  const urgentCount = todos.filter((t) => t.priority === "Urgente").length
+  const mediumCount = todos.filter((t) => t.priority === "Moyenne").length
+  const lowCount = todos.filter((t) => t.priority === "Base").length
+  const totalCount = todos.length
+
   return (
     <div className="flex justify-center">
       <div className="w-2/3 flex flex-col gap-4 my-15 bg-base-300 p-5 rounded-2xl">
@@ -85,7 +90,25 @@ function App() {
               className={`btn ${filter === "Tous" ? "btn-primary" : " btn-soft"}`}
               onClick={() => setFilter("Tous")}
             >
-              Tous
+              Tous ({totalCount})
+            </button>
+            <button
+              className={`btn ${filter === "Urgente" ? "btn-primary" : " btn-soft"}`}
+              onClick={() => setFilter("Urgente")}
+            >
+              Urgentes ({urgentCount})
+            </button>
+            <button
+              className={`btn ${filter === "Moyenne" ? "btn-primary" : " btn-soft"}`}
+              onClick={() => setFilter("Moyenne")}
+            >
+              Moyennes ({mediumCount})
+            </button>
+            <button
+              className={`btn ${filter === "Base" ? "btn-primary" : " btn-soft"}`}
+              onClick={() => setFilter("Base")}
+            >
+              Bases ({lowCount})
             </button>
           </div>
         {filteredTodos.length > 0 ? (
