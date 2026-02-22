@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import TodoItem from "./todoItem";
 
-type Priority = "" | "Urgente" | "Moyenne" | "Base"
+
+type Priority = "Urgente" | "Moyenne" | "Base"
 
 type Todo = {
   id: number;
@@ -17,13 +19,14 @@ function App() {
   const savedTodos = localStorage.getItem("todos")
   const initialTodos = savedTodos ? JSON.parse(savedTodos) : []
   const [todos, setTodos] = useState<Todo[]>(initialTodos)
+  const [filter, setFilter] = useState<Priority | "Tous">("Tous")
 
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos))
   }, [todos])
 
   function addTodo() {
-    if (input.trim() == "" || priority == "") {
+    if (input.trim() == "") {
       return alert("Veuillez entrer une tâche valide.")
     }
 
@@ -38,6 +41,14 @@ function App() {
     setInput("")
     setPriority("Moyenne")
     console.log(newTodos)
+  }
+
+  let filteredTodos : Todo[] = []
+
+  if (filter === "Tous"){
+    filteredTodos = todos
+  }else{
+    filteredTodos = todos.filter((todo) => todo.priority === filter)
   }
 
   return (
@@ -57,7 +68,6 @@ function App() {
             value={priority}
             onChange={(e) => setPriority(e.target.value as Priority)}
           >
-            <option disabled selected value="">Sélectionnez la priorité ...</option>
             <option value="Urgente">Urgente</option>
             <option value="Moyenne">Moyenne</option>
             <option value="Base">Base</option>
@@ -69,8 +79,28 @@ function App() {
             Ajouter
           </button>
         </div>
-        <div>
-
+        <div className="space-y-2 flex-1 h-fit">
+          <div className="flex flex-wrap gap-4">
+            <button
+              className={`btn ${filter === "Tous" ? "btn-primary" : " btn-soft"}`}
+              onClick={() => setFilter("Tous")}
+            >
+              Tous
+            </button>
+          </div>
+        {filteredTodos.length > 0 ? (
+          <ul
+            className="divide-y divide-primary/20"
+          >
+            {filteredTodos.map((todo) => (
+              <li key={todo.id}>
+                <TodoItem todo={todo}/>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div>test 2</div>
+        )}
         </div>
       </div>
     </div>
