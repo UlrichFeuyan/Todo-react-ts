@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type Priority = "Urgente" | "Moyenne" | "Base"
+type Priority = "" | "Urgente" | "Moyenne" | "Base"
 
 type Todo = {
   id: number;
@@ -13,10 +13,17 @@ function App() {
 
   const [input, setInput] = useState<string>("")
   const [priority, setPriority] = useState<Priority>("Moyenne")
-  const [todos, setTodos] = useState<Todo[]>([])
+
+  const savedTodos = localStorage.getItem("todos")
+  const initialTodos = savedTodos ? JSON.parse(savedTodos) : []
+  const [todos, setTodos] = useState<Todo[]>(initialTodos)
+
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos))
+  }, [todos])
 
   function addTodo() {
-    if (input.trim() == "") {
+    if (input.trim() == "" || priority == "") {
       return alert("Veuillez entrer une tâche valide.")
     }
 
@@ -50,7 +57,7 @@ function App() {
             value={priority}
             onChange={(e) => setPriority(e.target.value as Priority)}
           >
-            <option disabled selected>Sélectionnez la priorité ...</option>
+            <option disabled selected value="">Sélectionnez la priorité ...</option>
             <option value="Urgente">Urgente</option>
             <option value="Moyenne">Moyenne</option>
             <option value="Base">Base</option>
@@ -61,6 +68,9 @@ function App() {
           >
             Ajouter
           </button>
+        </div>
+        <div>
+
         </div>
       </div>
     </div>
