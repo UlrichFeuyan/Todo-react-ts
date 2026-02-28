@@ -82,9 +82,9 @@ function App() {
         return true
       }
 
-      setTodos(newTodos)
-      setSelectedTodos(new Set())
     })
+    setTodos(newTodos)
+    setSelectedTodos(new Set())
   }
 
   return (
